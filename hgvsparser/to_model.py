@@ -180,14 +180,8 @@ def add_token(parent, token_type, token_value):
 
 
 def compose_reference_object(sub_model):
-    reference = copy.deepcopy(sub_model['reference'])
-    if sub_model.get('specific_locus'):
-        reference['specific_locus'] = \
-            sub_model['specific_locus']
-    if sub_model.get('coordinate_system'):
-        reference['coordinate_system'] = \
-            sub_model['coordinate_system']
-    return {'reference': reference}
+    """TODO: Implement this function"""
+    pass
 
 
 def extract_references_from_variants(sub_model):
@@ -248,6 +242,7 @@ def specific_locus_to_description(locus):
 
 
 def reference_model_to_description(reference):
+    """TODO: Implement this function"""
     if reference.get('type'):
         if reference['type'] == 'genbank':
             return '{}{}{}{}'.format(value_to_str(reference, 'accession'),
@@ -257,13 +252,19 @@ def reference_model_to_description(reference):
                                      value_to_str(
                                          reference,
                                          'coordinate_system', ':', '.'))
-        if reference['type'] == 'lrg':
+        elif reference['type'] == 'lrg':
             return '{}{}{}'.format(value_to_str(reference, 'id'),
                                    specific_locus_to_description(
                                        reference.get('specific_locus')),
                                    value_to_str(
                                        reference,
                                        'coordinate_system', ':', '.'))
+        elif reference['type'] == 'gene':
+            return '{}{}'.format(value_to_str(reference, 'id'),
+                                 value_to_str(
+                                     reference,
+                                     'coordinate_system', ':', '.'))
+    return ''
 
 
 def get_reference_id(reference):
