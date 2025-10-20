@@ -180,14 +180,8 @@ def add_token(parent, token_type, token_value):
 
 
 def compose_reference_object(sub_model):
-    reference = copy.deepcopy(sub_model['reference'])
-    if sub_model.get('specific_locus'):
-        reference['specific_locus'] = \
-            sub_model['specific_locus']
-    if sub_model.get('coordinate_system'):
-        reference['coordinate_system'] = \
-            sub_model['coordinate_system']
-    return {'reference': reference}
+    """TODO: Implement this function"""
+    pass
 
 
 def extract_references_from_variants(sub_model):
@@ -235,6 +229,7 @@ def value_to_str(dictionary, value, left='', right=''):
 
 
 def specific_locus_to_description(locus):
+    """TODO: Implement this function"""
     if locus and locus.get('type'):
         if 'genbank' in locus['type']:
             return '({}{})'.format(value_to_str(locus, 'accession'),
@@ -242,8 +237,8 @@ def specific_locus_to_description(locus):
         if 'lrg' in locus['type']:
             if locus.get('transcript_variant'):
                 return '{}'.format(value_to_str(locus, 'transcript_variant'))
-            elif locus.get('transcript isoform'):
-                return '{}'.format(value_to_str(locus, 'transcript_isoform'))
+            elif locus.get('protein_isoform'):
+                return '{}'.format(value_to_str(locus, 'protein_isoform'))
     return ''
 
 

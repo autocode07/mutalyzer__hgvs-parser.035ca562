@@ -488,14 +488,8 @@ class PyparsingParser:
         @todo: Use information in ParseException as described here:
             http://pyparsing.wikispaces.com/HowToUsePyparsing
         """
-        try:
-            return self.Var.parseString(variant, parseAll=True)
-            # Todo: check .dump()
-
-        except ParseException as err:
-            pos = int(str(err).split(':')[-1][:-1]) - 1
-            print(variant)
-            print(pos * ' ' + '^')
+        """TODO: Implement this function"""
+        pass
 
     #parse
 #Grammar
